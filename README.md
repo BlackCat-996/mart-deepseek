@@ -8,6 +8,16 @@
 - 直接双击 [dist/index.html](dist/index.html)（或根目录的 [index.html](index.html)）即可离线观看。
 - 或在本目录执行 `node serve.mjs`，访问 <http://127.0.0.1:5188/>。
 
+## 制作过程视频
+
+[![制作过程视频封面](video/poster.jpg)](video/making-of.mp4)
+
+- 时长 01:28 · 1920 × 1080 · 30 fps · 中文旁白 + 中文字幕 + 原创配乐
+- 在线观看：<https://blackcat-996.github.io/mart-deepseek/video/making-of.mp4>
+- 外挂字幕：[video/making-of.srt](video/making-of.srt)
+
+视频按「构图蓝图 → 便利店外壳 → 店内陈设 → 街角生态 → 三渲二与灯光 → 雨与动态 → 合批、自检与发布 → 成品环绕」展开。动作片段逐帧取自同一个 Three.js 场景；旁白为神经网络语音，配乐与雨声底噪由代码合成。
+
 ## 操作
 
 - 鼠标左键 / 单指拖动：环绕旋转

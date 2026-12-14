@@ -189,14 +189,7 @@ window.__diorama = {
   stats: { edgeStats, meshStats },
 };
 
-function animate(nowMs) {
-  const dtRaw = (nowMs - lastMs) / 1000;
-  lastMs = nowMs;
-  const dt = Math.min(0.05, Math.max(0.0001, dtRaw));
-  const adv = (!freeze && !paused) ? dt : 0;
-  elapsed += adv;
-  const t = elapsed;
-
+function updateWorld(t, adv) {
   storeRefs.anim(t);
   const signal = animateSignal(streetRefs, t);
   if (signal) {
@@ -211,11 +204,26 @@ function animate(nowMs) {
   wet.update(t);
   controls.update();
   renderer.render(scene, camera);
+}
+
+function animate(nowMs) {
+  const dtRaw = (nowMs - lastMs) / 1000;
+  lastMs = nowMs;
+  const dt = Math.min(0.05, Math.max(0.0001, dtRaw));
+  const adv = (!freeze && !paused) ? dt : 0;
+  elapsed += adv;
+  updateWorld(elapsed, adv);
 
   frameCount++;
   if (frameCount === 2) window.__READY__ = true;
   requestAnimationFrame(animate);
 }
+
+// Deterministic single-step render used by the offline making-of capture tools (not exposed in the UI).
+window.__diorama.step = (dt) => {
+  elapsed += dt;
+  updateWorld(elapsed, dt);
+};
 
 /* ------------------------------------------------------------------ */
 /* Resize                                                              */
